@@ -1,10 +1,8 @@
 # hangman
-Hangman is a command-line game written in Python. 
-The user has to guess the hidden word before running out of turns
-
-This project is a simple digital version of the classic Hangman game. 
-A word is selected and the user tries to guess the hidden word by either guessing a letter or part of the word.
-The game keeps track of already used letters, remaining turns and shows the user's progress.
+In this game, you need to guess a word. 
+When starting this game, you will get a hint and the amount of letters that the word has.
+After chosing a letter, the letter will either turn red or green. If the letter is correct, the letter will turn green and it will show where in the word it finds place. If the letter is incorrect, the letter will turn red and a line will be drawn in the canvas.
+You unfortunatly lose the game, if the whole picture is drawn and the man is killed.
 
 # Getting started
 Before running this program make sure you have:

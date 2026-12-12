@@ -4,17 +4,22 @@ body{
 
 h1 {
     margin-left: 100px;
+    color: sienna;
 }
 
-Canvas{
+#Canvas{
+    border: solid;
+    border-color: sienna;
+    border-radius: 15px;
     background-color: burlywood;
     margin-left: 25px;
+    margin-bottom: 10px;
 }
 
 
 .game button{
     border: 1px solid;
-    border-color: black;
+    border-color: sienna;
     background-color: burlywood;
     width: 50px;
     height:50px;
@@ -25,14 +30,14 @@ Canvas{
 .keyboard{
     display: grid;
     grid-template-columns: repeat(13,50px);
-    position:absolute;
+    position: absolute;
     right: 65px;
-    bottom: 10%;
+    bottom: 40px;
 }
 
 #word{
     position: absolute;
-    right: 600px;
+    left: 550px;
     bottom: 65%;
     display: flex;
     gap: 200px;
@@ -41,56 +46,190 @@ Canvas{
 
 #message{
     position: absolute;
-    margin-left: 550px;
+    margin-left: 540px;
     margin-top: 220px;
+    font-size: 17px;
 }
 
 .screen{
-    background-color: peru;
-    border: 2px dashed;
-    border-color: black;
+    background-color: burlywood;
     width: 700px;
     height: 450px;
     margin: 100px auto;
+    border-radius: 15px;
+}
+
+.screen h1{
+    position: absolute;
+    margin-top: 30px;
+    margin-left: 220px;
+    font-size: 60px;
 }
 
 .game {
     display: none;
+    position: relative;
 }
 
 #start{
-    background-color: burlywood;
+    background-color: peru;
     border: none;
-    margin-top: 100px;
-    margin-left: 200px;
-    width: 300px;
+    margin-top: 150px;
+    margin-left: 150px;
+    width: 400px;
     height:70px;
+    border-radius: 10px;
 }
 
 #how{
-    background-color: burlywood;
+    background-color: peru;
     border: none;
+    border-radius: 10px;
     margin-top: 70px;
-    margin-left: 200px;
-    width: 300px;
+    margin-left: 150px;
+    width: 400px;
     height: 70px;
 }
 
 .howto{
     display: none;
-    background-color: sandybrown;
+    background-color: burlywood;
+    width: 900px;
+    height: 400px;
+    margin: 100px auto;
+    border-radius: 15px;
+}
+
+.howto h1{
+    font-size: 50px;
+    position: absolute;
+    margin-top: 15px;
+    margin-left: 220px;
+}
+
+/* doesn't work yet*/
+.howto #p1{
+    font-size: 20px;
+    position: absolute;
+    margin-top: 120px;
+    margin-left: 100px;
+    margin-right: 300px;
+}
+.howto #p2{
+    font-size: 20px;
+    position: absolute;
+    margin-top: 200px;
+    margin-right: 300px;
+    margin-left: 100px;
 }
 
 #x{
+    border: none;
+    position: absolute;
+    right: 240px;
+    top: 125px;
+    background-color: peru;
+    border-radius: 9px;
     margin-top: 0px;
     margin-left: 1100px;
+    width: 30px;
+    height: 30px;
 }
 
 .lose{
-    width: 200px;
-    height: 200px;
-    background-color: beige;
+    width: 700px;
+    height: 350px;
+    background-color: burlywood;
     margin: 100px auto;
-    z-index: 1;
+    border-radius: 15px;
+    display: none;
+}
+
+.lose h1{
+    position: absolute;
+    font-size: 60px;
+    margin-left: 180px;
+    margin-top: 20px;
+}
+
+.lose #abc{
+    position: absolute;
+    margin-top: 100px;
+    margin-left: 250px;
+    font-size: 15px;
+    color: sienna
+}
+
+.again1{
+    width: 450px;
+    height: 80px;
+    margin-left: 120px;
+    margin-top: 200px;
+    background-color: peru;
+    border-radius: 10px;
+    border: none;
+    display: none;
+    position: absolute;
+}
+
+.again2{
+    width: 450px;
+    height: 80px;
+    margin-left: 120px;
+    margin-top: 200px;
+    background-color: peru;
+    border-radius: 10px;
+    border: none;
+    display: none;
+    position: absolute;
+}
+
+.win #won{
+    position: absolute;
+    margin-top: 110px;
+    margin-left: 150px;
+    color: sienna;
+}
+
+.win h1{
+    position: absolute;
+    margin-left: 210px;
+    margin-top: 25px;
+}
+
+#what{
+    position: absolute;
+    right: 100px;
+    width: 50px;
+    height: 50px;
+    top: 10px;
+    border-radius: 15px;
+}
+
+#hint{
+    position: absolute;
+    margin-left: 900px;
+    margin-top: 220px;
+    font-size: 17px;
+}
+
+.game #background{
+    position: absolute;
+    width: 700px;
+    height: 400px;
+    background-color: burlywood;
+    right: 40px;
+    bottom: 14px;
+    border-radius: 10px; 
+    border: solid;
+    border-color: sienna;
+}
+
+.win{
+    width: 700px;
+    height: 350px;
+    background-color: burlywood;
+    margin: 100px auto;
+    border-radius: 15px;
     display: none;
 }

@@ -9,23 +9,40 @@
 
 <body>
     <div class="game">
+        <div id="background"></div>
+        <button id="what">?</button>
         <h1 style="font-size: 50px;">Hangman</h1>
         <div class="keyboard"></div>
         <p id="message"></p>
         <p id="word"></p>
-        <canvas id="Canvas" width="400" height="400" style="border:1px solid #000000"></canvas>
-        <div class="lose">
-            <h1>You lose</h1>
-        </div>
+        <p id="hint"></p>
+        <canvas id="Canvas" width="400" height="400"></canvas>
     </div>
+
+    <div class="lose">
+        <h1>Game Over :(</h1>
+        <p id="abc">You failed to guess the word</p>
+        <button class="again1">Play Again</button>
+    </div>
+    <div class = "win">
+        <h1 style="font-size: 60px;">You won :)</h1>
+        <p id="won">You saved the live of a man by correctly guessing the word!</p>
+        <button class="again2">Play Again</button>
+    </div>
+
+
     <div class="screen">
         <h1>Hangman</h1>
         <button id="start">Start game</button>
         <button id="how">How to play</button>
     </div>
+
     <div class="howto">
-        <h2>How to play Hangman</h2>
-        <h3>Hangman is a geussing game where you have to guess a specific word</h3>
+        <h1>How to play Hangman</h1>
+        <p id="p1">In this game you have to guess a random word. You are giving the length and a hint, but you need to guess the rest :)</p>
+        <p id="p2">When choosing a letter, the button either goes to red or to green. 
+            If you got it correct and it turned green, you will see where that letter goes in the word. If you got it wrong and the button turned to red, you will see an extra line in the canvas on the left.
+            If the picture of the hanging man is complete, you lose… so guess the whole word so you can save a man from his death.</p>
         <button id="x">x</button>
     </div>
     <script src="script.js"></script>

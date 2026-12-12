@@ -1,6 +1,12 @@
-let word1 = ["d","o","g"];
+const animals = ["dog","cat","dolphin","bird","tiger","hyena"];
+const fastfood = ["burger","fries","tacos","burritos","sandwich"];
+const color = ["purple","black","yellow","brown","orange","white"];
+const clothing = ["sweater","pants","scarf","socks","shirt"];
+const types = [animals,fastfood,color,clothing];
+
 let turnsLeft = 8;
-let guessedlet = []
+let guessedlet = [];
+let question = 0;
 
 let letters = ["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","q","r","s","t","u","v","w","x","y","z"];
 
@@ -8,15 +14,29 @@ let letters = ["a","b","c","d","e","f","g","h","i","j","k","l","m","n","o","p","
 const keyboard = document.querySelector(".keyboard");
 const word = document.querySelector("#word");
 const screen = document.querySelector(".screen");
+const win = document.querySelector(".win");
 
-const button = document.querySelector("#start");
+//explain the game, game page
+const helpgame = document.querySelector("#what");
 const game = document.querySelector(".game");
+helpgame.addEventListener("click",()=>{
+    question = 1;
+    game.style.display = "none";
+    howto.style.display = "block";
+});
+
+
+//start playing the game
+const button = document.querySelector("#start");
 const lose = document.querySelector(".lose");
 button.addEventListener("click",()=>{
     screen.style.display = "none";
     game.style.display = "block";
+    test = 1;
+    button.disabled = true;
 });
 
+//explains how to play the game, home page
 const button2 = document.querySelector("#how");
 const howto = document.querySelector(".howto");
 button2.addEventListener("click",()=>{
@@ -25,13 +45,45 @@ button2.addEventListener("click",()=>{
 
 });
 
+//goes back to home page
 const buttonx = document.querySelector("#x");
 buttonx.addEventListener("click", ()=> {
-    howto.style.display = "none";
-    screen.style.display = "block";
+    if (question === 1){
+        howto.style.display = "none";
+        game.style.display = "block";
+    } else{
+        howto.style.display = "none";
+        screen.style.display = "block";
+    }
 });
 
+//play again option when losing
+const playagain1 = document.querySelector(".again1");
+playagain1.addEventListener("click",()=>{
+    location.reload();
+});
 
+const playagain2 = document.querySelector(".again2");
+playagain2.addEventListener("click",()=>{
+    location.reload();
+});
+
+const randomtype = Math.floor(Math.random()* types.length);
+const randomword = types[randomtype][Math.floor(Math.random()*types[randomtype].length)];
+
+const hint = document.querySelector("#hint");
+
+if (randomtype === 0){
+    hint.textContent = "Hint: It is an animal"
+} else if (randomtype === 1){
+    hint.textContent = "Hint: It is a type of fastfood"
+} else if (randomtype === 2){
+    hint.textContent = "Hint: It is a color"
+} else if (randomtype === 3){
+    hint.textContent = "Hint: It is a piece of clothing"
+}
+
+//keyboard
 for (const letter of letters) {
     const Button = document.createElement("Button");
     const message = document.querySelector("#message");
@@ -39,7 +91,7 @@ for (const letter of letters) {
     Button.textContent = letter;
 
     Button.addEventListener("click", () => {
-        if (word1.includes(Button.textContent)){
+        if (randomword.includes(Button.textContent)){
             Button.style.backgroundColor = "yellowgreen";
             message.textContent = "Your guess is correct :)";
             guessedlet.push(letter);
@@ -50,7 +102,9 @@ for (const letter of letters) {
             message.textContent = "Your guess was incorrect :(";
             drawHangman();
             if (turnsLeft===0){
+                game.style.display = "none";
                 lose.style.display = "block";
+                playagain1.style.display = "block";
             }
         }
     });
@@ -58,20 +112,30 @@ for (const letter of letters) {
     keyboard.append(Button);
 }
 
-
+//line for each letter
 function showWord(){
+    let number = 0;
     word.textContent = "";
-    for (const letter of word1){
+    for (const letter of randomword){
         if (guessedlet.includes(letter)){
             word.textContent += letter + " ";
+            number ++ ;
         } else{
             word.textContent += "__ ";
         }
     }
+    if (number === randomword.length){
+        game.style.display = "none";
+        win.style.display = "block";
+        playagain2.style.display = "block";
+    }
 }
+
 
 showWord()
 
+
+//canvas
 const c = document.getElementById("Canvas");
 const ctx = c.getContext("2d");
 

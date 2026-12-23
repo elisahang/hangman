@@ -8,7 +8,6 @@ You unfortunatly lose the game, if the whole picture is drawn and the man is kil
 - JavaScript
 - HTML
 - CSS
-- Git
 - VS Code
 
 # Problems that I had
